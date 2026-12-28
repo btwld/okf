@@ -7,7 +7,6 @@ part of 'index_log.dart';
 // **************************************************************************
 
 // ignore_for_file: type=lint
-// ignore_for_file: invalid_use_of_internal_member
 // coverage:ignore-file
 
 final _okfIndexEntryObject = Ack.object({
@@ -75,12 +74,12 @@ abstract final class OkfIndexEntrySchema {
       AckSchemaModelExtension(_okfIndexEntrySchema).toSchemaModel();
 }
 
-OkfIndexEntry _$OkfIndexEntryFromRuntime(Map<String, Object?> value) =>
+OkfIndexEntry _$OkfIndexEntryFromRuntime(Map<String, Object?> $ackValue) =>
     OkfIndexEntry(
-      type: value['type'] as String,
-      title: value['title'] as String,
-      link: value['link'] as String,
-      description: value['description'] as String,
+      type: $ackValue['type'] as String,
+      title: $ackValue['title'] as String,
+      link: $ackValue['link'] as String,
+      description: $ackValue['description'] as String,
     );
 
 Map<String, Object?> _$OkfIndexEntryToRuntime(OkfIndexEntry model) =>
@@ -133,9 +132,8 @@ mixin _$OkfIndexEntryAck {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! OkfIndexEntry || runtimeType != other.runtimeType) {
+    if (other is! OkfIndexEntry || runtimeType != other.runtimeType)
       return false;
-    }
     final self = this as OkfIndexEntry;
     return deepEquals(self.type, other.type) &&
         deepEquals(self.title, other.title) &&
@@ -236,11 +234,12 @@ abstract final class OkfLogEntrySchema {
       AckSchemaModelExtension(_okfLogEntrySchema).toSchemaModel();
 }
 
-OkfLogEntry _$OkfLogEntryFromRuntime(Map<String, Object?> value) => OkfLogEntry(
-  date: value['date'] as String,
-  action: value['action'] as String,
-  description: value['description'] as String,
-);
+OkfLogEntry _$OkfLogEntryFromRuntime(Map<String, Object?> $ackValue) =>
+    OkfLogEntry(
+      date: $ackValue['date'] as String,
+      action: $ackValue['action'] as String,
+      description: $ackValue['description'] as String,
+    );
 
 Map<String, Object?> _$OkfLogEntryToRuntime(OkfLogEntry model) =>
     <String, Object?>{
@@ -280,9 +279,7 @@ mixin _$OkfLogEntryAck {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! OkfLogEntry || runtimeType != other.runtimeType) {
-      return false;
-    }
+    if (other is! OkfLogEntry || runtimeType != other.runtimeType) return false;
     final self = this as OkfLogEntry;
     return deepEquals(self.date, other.date) &&
         deepEquals(self.action, other.action) &&
