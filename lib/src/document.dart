@@ -163,6 +163,16 @@ final class OkfDocument {
         line: start == null ? null : start.line + 2,
         column: start == null ? null : start.column + 1,
       );
+    } on StackOverflowError {
+      // `package:yaml` recurses once for each nested collection and has no
+      // limit of its own, so deep enough input overflows the stack before
+      // [maximumYamlDepth] can be checked.
+      throw OkfDocumentException(
+        _tooDeep,
+        sourcePath: sourcePath,
+        line: 2,
+        column: 1,
+      );
     }
 
     if (parsed != null && parsed is! Map) {
@@ -392,6 +402,8 @@ final class OkfDocument {
 /// Backward-friendly short name for document parsing failures.
 typedef OkfDocumentError = OkfDocumentException;
 
+const _tooDeep = 'YAML frontmatter exceeds the supported nesting depth.';
+
 final class _YamlConversionState {
   final HashMap<Object, Object?> _converted =
       HashMap<Object, Object?>.identity();
@@ -406,9 +418,7 @@ final class _YamlConversionState {
       );
     }
     if (depth > maximumYamlDepth) {
-      throw const _YamlStructureException(
-        'YAML frontmatter exceeds the supported nesting depth.',
-      );
+      throw const _YamlStructureException(_tooDeep);
     }
 
     if (value is Map) {

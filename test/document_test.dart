@@ -476,6 +476,20 @@ Body.
     });
   });
 
+  test('rejects nesting that overflows the stack of the YAML parser', () {
+    // Nested block sequences, because `package:yaml` scans nested brackets in
+    // quadratic time.
+    final source = '---\ntitle:\n  ${'- ' * 100000}deep\n---\n';
+    expect(
+      () => OkfDocument.parse(source, sourcePath: 'deep.md'),
+      throwsA(
+        isA<OkfDocumentException>()
+            .having((error) => error.message, 'message', contains('nesting'))
+            .having((error) => error.sourcePath, 'sourcePath', 'deep.md'),
+      ),
+    );
+  });
+
   test('rejects cyclic YAML aliases without overflowing the stack', () {
     expect(
       () => OkfDocument.parse('''
