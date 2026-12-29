@@ -7,6 +7,7 @@ part of 'inputs.dart';
 // **************************************************************************
 
 // ignore_for_file: type=lint
+// ignore_for_file: invalid_use_of_internal_member
 // coverage:ignore-file
 
 /// Immutable model generated from `listConceptsInputSchema`.
@@ -72,9 +73,9 @@ final class ListConceptsInput {
       identical(this, other) ||
       (other is ListConceptsInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.prefix, other.prefix) &&
-          deepEquals(this.type, other.type) &&
-          deepEquals(this.query, other.query));
+          deepEquals(prefix, other.prefix) &&
+          deepEquals(type, other.type) &&
+          deepEquals(query, other.query));
 
   @override
   int get hashCode => Object.hashAll([
@@ -96,9 +97,9 @@ final class ListConceptsInput {
       );
 
   Map<String, Object?> _toAckRuntime() => <String, Object?>{
-    'prefix': ?this.prefix,
-    'type': ?this.type,
-    'query': ?this.query,
+    'prefix': ?prefix,
+    'type': ?type,
+    'query': ?query,
   };
 }
 
@@ -198,7 +199,7 @@ final class LookupConceptInput {
       identical(this, other) ||
       (other is LookupConceptInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.id, other.id));
+          deepEquals(id, other.id));
 
   @override
   int get hashCode => Object.hashAll([runtimeType, deepHashCode(id)]);
@@ -209,7 +210,7 @@ final class LookupConceptInput {
   static LookupConceptInput _fromAckRuntime(Map<String, Object?> value) =>
       LookupConceptInput(id: value['id'] as OkfConceptId);
 
-  Map<String, Object?> _toAckRuntime() => <String, Object?>{'id': this.id};
+  Map<String, Object?> _toAckRuntime() => <String, Object?>{'id': id};
 }
 
 /// Creates copies of [LookupConceptInput] with selected fields replaced.
@@ -291,7 +292,7 @@ final class ValidateInput {
       identical(this, other) ||
       (other is ValidateInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.strict, other.strict));
+          deepEquals(strict, other.strict));
 
   @override
   int get hashCode => Object.hashAll([runtimeType, deepHashCode(strict)]);
@@ -302,9 +303,7 @@ final class ValidateInput {
   static ValidateInput _fromAckRuntime(Map<String, Object?> value) =>
       ValidateInput(strict: value['strict'] as bool?);
 
-  Map<String, Object?> _toAckRuntime() => <String, Object?>{
-    'strict': ?this.strict,
-  };
+  Map<String, Object?> _toAckRuntime() => <String, Object?>{'strict': ?strict};
 }
 
 final class _ValidateInputCopyWithUnset {
@@ -352,7 +351,9 @@ final class CreateConceptInput {
     this.body,
   }) : tags = switch (tags) {
          null => null,
-         final fieldValue => List<String>.unmodifiable(fieldValue),
+         final fieldValue => List<String>.unmodifiable(
+           fieldValue.map((item) => item),
+         ),
        };
 
   /// Validates [input] and creates the model.
@@ -415,12 +416,12 @@ final class CreateConceptInput {
       identical(this, other) ||
       (other is CreateConceptInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.id, other.id) &&
-          deepEquals(this.type, other.type) &&
-          deepEquals(this.title, other.title) &&
-          deepEquals(this.description, other.description) &&
-          deepEquals(this.tags, other.tags) &&
-          deepEquals(this.body, other.body));
+          deepEquals(id, other.id) &&
+          deepEquals(type, other.type) &&
+          deepEquals(title, other.title) &&
+          deepEquals(description, other.description) &&
+          deepEquals(tags, other.tags) &&
+          deepEquals(body, other.body));
 
   @override
   int get hashCode => Object.hashAll([
@@ -445,18 +446,18 @@ final class CreateConceptInput {
         description: value['description'] as String?,
         tags: switch (value['tags']) {
           null => null,
-          final fieldValue => (fieldValue as List<Object?>).cast<String>(),
+          final fieldValue => (fieldValue as List).cast<String>(),
         },
         body: value['body'] as String?,
       );
 
   Map<String, Object?> _toAckRuntime() => <String, Object?>{
-    'id': this.id,
-    'type': this.type,
-    'title': ?this.title,
-    'description': ?this.description,
-    'tags': ?this.tags?.toList(growable: false),
-    'body': ?this.body,
+    'id': id,
+    'type': type,
+    'title': ?title,
+    'description': ?description,
+    'tags': ?tags?.map((item) => item).toList(growable: false),
+    'body': ?body,
   };
 }
 
@@ -528,7 +529,9 @@ final class UpdateConceptInput {
     this.body,
   }) : tags = switch (tags) {
          null => null,
-         final fieldValue => List<String>.unmodifiable(fieldValue),
+         final fieldValue => List<String>.unmodifiable(
+           fieldValue.map((item) => item),
+         ),
        };
 
   /// Validates [input] and creates the model.
@@ -591,12 +594,12 @@ final class UpdateConceptInput {
       identical(this, other) ||
       (other is UpdateConceptInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.id, other.id) &&
-          deepEquals(this.type, other.type) &&
-          deepEquals(this.title, other.title) &&
-          deepEquals(this.description, other.description) &&
-          deepEquals(this.tags, other.tags) &&
-          deepEquals(this.body, other.body));
+          deepEquals(id, other.id) &&
+          deepEquals(type, other.type) &&
+          deepEquals(title, other.title) &&
+          deepEquals(description, other.description) &&
+          deepEquals(tags, other.tags) &&
+          deepEquals(body, other.body));
 
   @override
   int get hashCode => Object.hashAll([
@@ -621,18 +624,18 @@ final class UpdateConceptInput {
         description: value['description'] as String?,
         tags: switch (value['tags']) {
           null => null,
-          final fieldValue => (fieldValue as List<Object?>).cast<String>(),
+          final fieldValue => (fieldValue as List).cast<String>(),
         },
         body: value['body'] as String?,
       );
 
   Map<String, Object?> _toAckRuntime() => <String, Object?>{
-    'id': this.id,
-    'type': ?this.type,
-    'title': ?this.title,
-    'description': ?this.description,
-    'tags': ?this.tags?.toList(growable: false),
-    'body': ?this.body,
+    'id': id,
+    'type': ?type,
+    'title': ?title,
+    'description': ?description,
+    'tags': ?tags?.map((item) => item).toList(growable: false),
+    'body': ?body,
   };
 }
 
@@ -756,9 +759,9 @@ final class LinkConceptsInput {
       identical(this, other) ||
       (other is LinkConceptsInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.source, other.source) &&
-          deepEquals(this.target, other.target) &&
-          deepEquals(this.relationship, other.relationship));
+          deepEquals(source, other.source) &&
+          deepEquals(target, other.target) &&
+          deepEquals(relationship, other.relationship));
 
   @override
   int get hashCode => Object.hashAll([
@@ -780,9 +783,9 @@ final class LinkConceptsInput {
       );
 
   Map<String, Object?> _toAckRuntime() => <String, Object?>{
-    'source': this.source,
-    'target': this.target,
-    'relationship': this.relationship,
+    'source': source,
+    'target': target,
+    'relationship': relationship,
   };
 }
 
@@ -878,8 +881,8 @@ final class DeprecateConceptInput {
       identical(this, other) ||
       (other is DeprecateConceptInput &&
           runtimeType == other.runtimeType &&
-          deepEquals(this.id, other.id) &&
-          deepEquals(this.note, other.note));
+          deepEquals(id, other.id) &&
+          deepEquals(note, other.note));
 
   @override
   int get hashCode =>
@@ -895,8 +898,8 @@ final class DeprecateConceptInput {
       );
 
   Map<String, Object?> _toAckRuntime() => <String, Object?>{
-    'id': this.id,
-    'note': ?this.note,
+    'id': id,
+    'note': ?note,
   };
 }
 

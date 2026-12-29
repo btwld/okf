@@ -513,7 +513,9 @@ Legacy citation extraction is an optional v0.1 compatibility feature permitted
 by OKF v0.2 §13.1. Current provenance comes from `sources` frontmatter.
 
 After changing an annotated model or input schema, regenerate and commit its
-Ack parts:
+Ack parts. Use a Dart SDK from 3.11 up to, but not including, 3.13. On a later
+SDK, pub chooses an Ack beta that the pinned `ack_generator` does not compile
+against.
 
 ```console
 dart pub get

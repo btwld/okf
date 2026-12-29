@@ -7,6 +7,7 @@ part of 'document.dart';
 // **************************************************************************
 
 // ignore_for_file: type=lint
+// ignore_for_file: invalid_use_of_internal_member
 // coverage:ignore-file
 
 final _okfLegacyCitationObject = Ack.object({
@@ -77,14 +78,13 @@ abstract final class OkfLegacyCitationSchema {
       AckSchemaModelExtension(_okfLegacyCitationSchema).toSchemaModel();
 }
 
-OkfLegacyCitation _$OkfLegacyCitationFromRuntime(
-  Map<String, Object?> $ackValue,
-) => OkfLegacyCitation(
-  number: $ackValue['number'] as int,
-  title: $ackValue['title'] as String,
-  target: $ackValue['target'] as String,
-  raw: $ackValue['raw'] as String,
-);
+OkfLegacyCitation _$OkfLegacyCitationFromRuntime(Map<String, Object?> value) =>
+    OkfLegacyCitation(
+      number: value['number'] as int,
+      title: value['title'] as String,
+      target: value['target'] as String,
+      raw: value['raw'] as String,
+    );
 
 Map<String, Object?> _$OkfLegacyCitationToRuntime(OkfLegacyCitation model) =>
     <String, Object?>{
@@ -131,8 +131,9 @@ mixin _$OkfLegacyCitationAck {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! OkfLegacyCitation || runtimeType != other.runtimeType)
+    if (other is! OkfLegacyCitation || runtimeType != other.runtimeType) {
       return false;
+    }
     final self = this as OkfLegacyCitation;
     return deepEquals(self.number, other.number) &&
         deepEquals(self.title, other.title) &&
