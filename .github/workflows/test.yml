@@ -44,9 +44,6 @@ jobs:
         with:
           sdk-version: ${{ (github.event_name == 'workflow_call' && inputs.sdk-version) || env.SDK_VERSION }}
 
-      - name: Verify generated models are current
-        run: dart run tool/ci/check_generated.dart
-
       - name: Format check
         run: >-
           dart format --output=none --set-exit-if-changed
@@ -128,6 +125,12 @@ jobs:
         uses: ./.github/actions/prepare
         with:
           sdk-version: "3.11.0"
+
+      # Here and not in the stable job, because later Ack 2 betas require Dart
+      # 3.13. Only on the floor does pub choose the Ack that the pinned
+      # ack_generator compiles against.
+      - name: Verify generated models are current
+        run: dart run tool/ci/check_generated.dart
 
       # No format check here: dart format's output is version-dependent, and
       # the stable job already enforces the canonical style.
